@@ -1,0 +1,2 @@
+# Needed by the daily update.
+pandas>=2.2
