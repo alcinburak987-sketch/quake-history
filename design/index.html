@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deprem Geçmişi</title>
+<meta name="description" content="Bir il seçin, çevresinde 1904'ten bugüne kaydedilen 4 ve üzeri depremleri görün.">
+<meta name="theme-color" content="#ddd5da">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b2032'/%3E%3Cpath d='M6 26V18M12 26V6M18 26V14M24 26V21' stroke='%23d9a9cb' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#list" data-t="skip">Deprem listesine geç</a>
+
+<header class="top">
+  <p class="site" data-t="site">Deprem Geçmişi</p>
+  <div class="langs" role="group" aria-label="Dil / Language">
+    <button type="button" data-lang="tr" lang="tr" aria-pressed="true">Türkçe</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+  </div>
+</header>
+
+<main id="main" data-state="loading">
+  <section class="intro" aria-labelledby="title">
+    <h1 id="title">Düzce çevresinde hangi depremler oldu?</h1>
+    <p class="not-forecast" data-t="notForecast">Bu sayfa geçmişi gösterir. Deprem tahmini yapmaz, hiçbir yere güvenli ya da riskli demez.</p>
+
+    <div class="choose">
+      <div class="field">
+        <label for="province" data-t="province">İl</label>
+        <div class="combo">
+          <input id="province" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false"
+            aria-expanded="false" aria-controls="province-list" aria-autocomplete="list" disabled>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+          <ul id="province-list" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <fieldset class="distance" disabled>
+        <legend data-t="distance">İl merkezine uzaklık</legend>
+        <div class="rings">
+          <label><input type="radio" name="km" value="50"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4"/></svg><span>50 km</span></label>
+          <label><input type="radio" name="km" value="100" checked><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8"/></svg><span>100 km</span></label>
+          <label><input type="radio" name="km" value="200"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/></svg><span>200 km</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <p id="summary" class="summary" role="status"></p>
+    <div id="quiet" class="quiet" hidden>
+      <p data-t="quiet"></p>
+      <button type="button" id="widen" class="button"></button>
+    </div>
+  </section>
+
+  <section class="map-area" id="map-area" aria-labelledby="map-title" tabindex="-1">
+    <h2 id="map-title" class="sr" data-t="mapTitle">Harita</h2>
+    <div id="map" class="map" tabindex="0" role="group" aria-describedby="map-help"></div>
+    <div class="map-tools">
+      <button type="button" id="zoom-in" data-label="zoomIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+      <button type="button" id="zoom-out" data-label="zoomOut"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg></button>
+      <button type="button" id="view" class="wide" data-t="wholeCountry">Tüm Türkiye</button>
+    </div>
+    <article id="label" class="label" aria-live="polite"></article>
+    <div class="map-key">
+      <svg id="size-key" class="size-key" role="img" width="172" height="52"></svg>
+      <p data-t="sizeNote"></p>
+      <p data-t="outsideNote"></p>
+      <p id="map-help"><span class="for-mouse" data-t="helpMouse"></span><span class="for-touch" data-t="helpTouch"></span></p>
+    </div>
+  </section>
+
+  <section class="strongest" aria-labelledby="strongest-title">
+    <h2 id="strongest-title" data-t="strongest">En büyük depremler</h2>
+    <ol id="strongest"></ol>
+    <p class="note" id="agency" data-t="agencies"></p>
+    <div id="beyond" class="beyond"></div>
+  </section>
+
+  <section class="band" aria-labelledby="band-title">
+    <div class="band-in">
+      <div class="band-head">
+        <h2 id="band-title" data-t="bandTitle">1904’ten bugüne</h2>
+        <p data-t="bandKey"></p>
+      </div>
+      <div class="eras">
+        <p class="era-old" data-t="eraOld"></p>
+        <p class="era-new" data-t="eraNew"></p>
+      </div>
+      <div id="strip" class="strip"></div>
+      <div class="years">
+        <div class="years-text">
+          <h2 data-t="yearsTitle">Yılda kaç deprem kaydedildi?</h2>
+          <p data-t="yearsRule"></p>
+          <p id="years-peak"></p>
+        </div>
+        <div class="years-chart">
+          <p id="years-readout" class="readout" aria-live="polite"></p>
+          <div id="bars" class="bars" tabindex="0" role="group"></div>
+          <details id="years-table"><summary data-t="yearsTable">Yılları tablo olarak göster</summary><div class="table-wrap"></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="list" id="list" aria-labelledby="list-title" tabindex="-1">
+    <div class="list-main">
+      <h2 id="list-title"></h2>
+      <p class="note" id="list-note" data-t="listNote"></p>
+      <table id="table">
+        <thead><tr>
+          <th scope="col" data-sort="date"><button type="button"><span data-t="colDate">Tarih</span><svg viewBox="0 0 12 12" aria-hidden="true"><path/></svg></button></th>
+          <th scope="col" data-sort="mag"><button type="button"><span data-t="colMag">Büyüklük</span><svg viewBox="0 0 12 12" aria-hidden="true"><path/></svg></button></th>
+          <th scope="col" data-sort="km"><button type="button"><span data-t="colKm">Uzaklık</span><svg viewBox="0 0 12 12" aria-hidden="true"><path/></svg></button></th>
+          <th scope="col" data-sort="depth"><button type="button"><span data-t="colDepth">Derinlik</span><svg viewBox="0 0 12 12" aria-hidden="true"><path/></svg></button></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="list-empty" hidden data-t="listEmpty"></p>
+      <button type="button" id="more" class="button" hidden></button>
+    </div>
+    <aside class="about" aria-labelledby="about-title">
+      <h2 id="about-title" data-t="aboutTitle">Veri nereden geliyor?</h2>
+      <p id="source"></p>
+      <p data-t="aboutDistance"></p>
+      <p data-t="aboutDepth"></p>
+      <p data-t="aboutDraft"></p>
+    </aside>
+  </section>
+
+  <section class="problem" id="problem" role="alert" hidden>
+    <h2 data-t="errorTitle"></h2>
+    <p data-t="errorText"></p>
+    <button type="button" id="retry" class="button" data-t="retry"></button>
+  </section>
+</main>
+
+<div id="picked" class="picked" hidden>
+  <p></p>
+  <button type="button" class="button"></button>
+</div>
+
+<noscript>Bu sayfa JavaScript ile çalışır. This page needs JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

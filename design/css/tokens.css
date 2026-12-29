@@ -1,0 +1,42 @@
+/* Design tokens. Components use these names only, never raw values.
+   The colours come from Ankara stone (andesite), a pinkish grey used in public buildings and memorials. */
+:root {
+  --stone: #ddd5da;        /* page ground, and the sea on the map */
+  --land: #ece6ea;         /* provinces */
+  --land-near: #faf8f9;    /* land inside the chosen distance, fields, the label */
+  --border: #b5a7b1;       /* province borders, table lines */
+  --control: #7d6c7b;      /* outline of fields and buttons, at least 3:1 */
+  --ink: #2b2032;          /* text, and the ground of the time band */
+  --ink-soft: #594a60;     /* secondary text, at least 4.5:1 on stone */
+  --quake: #7a2a62;        /* every earthquake mark on light ground */
+  --selected: #f0b41c;     /* the one earthquake the reader has chosen, and nothing else */
+
+  --band: #2b2032;         /* time band */
+  --band-old: #3b2e43;     /* years with incomplete records */
+  --band-line: #594a60;    /* grid on the band */
+  --band-text: #f3edf1;
+  --band-soft: #cbbcc8;    /* secondary text on the band */
+  --band-mark: #d9a9cb;    /* earthquake marks on the band */
+
+  /* Optima (Apple) and Candara (Windows) are flared sans faces, close to letters cut in stone.
+     Both are already on the device, so nothing is downloaded. */
+  --font: Optima, Candara, "Noto Sans", "Segoe UI", sans-serif;
+
+  --text-s: 1rem;
+  --text-m: 1.125rem;
+  --text-l: 1.5rem;
+  --text-xl: 1.875rem;
+  --text-title: clamp(2.125rem, 1.75rem + 1.6vw, 2.875rem);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2.5rem;
+  --s6: 4.5rem;
+
+  --edge: clamp(1rem, 4vw, 3rem);   /* page margin */
+  --tap: 2.75rem;                   /* 44 px */
+  --old: 56.0976%;                  /* 1904 to 1972 on the time axis, set again from the data in app.js */
+  --new: 43.9024%;
+}

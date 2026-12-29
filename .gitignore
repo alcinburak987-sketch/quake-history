@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.tmp
+web/node_modules/
+web/dist/
+.vite/
+# Written by "python -m quake_history.update".
+web/public/data/quakes.json
